@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RING 17 PLOSOK JEPARA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d32f2f;
+            --primary-dark: #9a0007;
+            --primary-light: #ff6659;
+            --secondary: #212121;
+            --light: #f5f5f5;
+            --dark: #121212;
+            --gray: #333333;
+            --light-gray: #e0e0e0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--secondary);
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background-color: var(--dark);
+            color: var(--light-gray);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: var(--shadow);
+            animation: pulse 2s infinite alternate;
+        }
+
+        .club-name h1 {
+            color: white;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .club-name p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .theme-toggle {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 50px;
+            height: 26px;
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .toggle-circle {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .toggle-circle {
+            left: 27px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 25px;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .domisili {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        /* About Section */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            font-size: 2.2rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        body.dark-mode .section-title {
+            color: var(--primary-light);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        body.dark-mode .highlight {
+            color: var(--primary-light);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            margin-bottom: 60px;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            height: 220px;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Join Section */
+        .join-section {
+            background-color: var(--primary);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 60px;
+            box-shadow: var(--shadow);
+        }
+
+        .join-section h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .join-section p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: white;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            margin: 10px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            background-color: var(--light-gray);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .whatsapp-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .admin-contact {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        body.dark-mode footer {
+            background-color: var(--gray);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0 30px;
+        }
+
+        .social-icon {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .social-icon img {
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeInDown {
+            0% { opacity: 0; transform: translateY(-30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                padding: 0 15px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .club-name h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-section">
+                <img src="https://i.ibb.co/rK1t58Wd/Screenshot-2026-01-04-03-40-46-511-com-whatsapp-edit.jpg" alt="Logo RING 17 PLOSOK" class="logo">
+                <div class="club-name">
+                    <h1>RING 17 PLOSOK</h1>
+                    <p>Komunitas Velg Ring 17</p>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="toggle-circle"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Selamat Datang di Web RING 17 PLOSOK</h2>
+            <p>Komunitas pecinta modifikasi kendaraan roda dua dengan spesialisasi velg ring 17. Kami adalah sedulur besar yang terdiri dari berbagai jenis motor dengan satu passion yang sama: kecintaan terhadap dunia otomotif, khususnya velg ring 17.</p>
+            <div class="domisili">DOMISILI JEPARA - KUDUS</div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="container">
+        <h2 class="section-title">Tentang Kami</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p><span class="highlight">RING 17 PLOSOK</span> adalah komunitas motor ring 17 yang berfokus pada pengembangan dan modifikasi kendaraan bermotor dengan menggunakan velg ring 17. Desa Plosok Jepara mencerminkan semangat kami yang sederhana namun penuh dedikasi terhadap hobi motor.</p>
+                <p>Kami adalah sekumpulan individu yang memiliki kecintaan sama terhadap modifikasi motor, khususnya dalam pemasangan velg ring 17 yang memberikan tampilan lebih keren dan ganteng.</p>
+                <p>Komunitas ini terbentuk dari rasa seduluran dan keinginan untuk saling berbagi pengetahuan tentang dunia motor. Setiap anggota bebas mengekspresikan kreativitasnya dalam memodifikasi motor, dengan tetap mengutamakan keamanan dan kenyamanan berkendara.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="container gallery">
+        <h2 class="section-title">Galeri Motor</h2>
+        <div class="gallery-container" id="galleryContainer">
+            <!-- Gambar akan dimuat melalui JavaScript -->
+        </div>
+    </section>
+
+    <!-- Join Section -->
+    <section class="container">
+        <div class="join-section">
+            <h3>OPEN MEMBER</h3>
+            <p>Bergabunglah dengan komunitas kami untuk berbagi pengetahuan, pengalaman, dan passion tentang dunia motor, khususnya velg ring 17. Bersama kita kembangkan hobi dan silaturahmi.</p>
+            <a href="https://chat.whatsapp.com/JG3xBhU2XXLFmg5e7Kbwra" class="btn" target="_blank">JOIN GRUP WHATSAPP</a>
+            <div class="whatsapp-link">
+                <i class="fab fa-whatsapp"></i>
+                <span>https://chat.whatsapp.com/JG3xBhU2XXLFmg5e7Kbwra</span>
+            </div>
+            <div class="admin-contact">
+                <p>KALAU GAK BISA CHAT ADMIN:</p>
+                <a href="https://wa.me/6285725910736" class="btn btn-secondary" target="_blank">+62 857-2591-0736</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo-section">
+                <img src="https://i.ibb.co/rK1t58Wd/Screenshot-2026-01-04-03-40-46-511-com-whatsapp-edit.jpg" alt="Logo RING 17 PLOSOK" class="logo">
+                <div class="club-name">
+                    <h1>RING 17 PLOSOK</h1>
+                    <p>Komunitas Velg Ring 17</p>
+                </div>
+            </div>
+            <p>Ikuti kami di media sosial untuk update terbaru</p>
+            <div class="social-links">
+                <a href="https://www.tiktok.com/@ring17plosok1?_r=1&_t=ZS-92lxYCUCwk4" class="social-icon" target="_blank">
+                    <img src="https://i.ibb.co/67swvGpV/5545a2a9ce938ec70e0941cdd7a82105.jpg" alt="TikTok Logo">
+                </a>
+            </div>
+            <div class="copyright">
+                &copy; 2025 RING 17 PLOSOK. Semua Hak Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data gambar untuk galeri
+        const motorImages = [
+            "https://i.ibb.co/bMRd7RC6/IMG-20251231-WA0006.jpg",
+            "https://i.ibb.co/v41YZrWn/IMG-20251231-WA0008.jpg",
+            "https://i.ibb.co/d4WPSSN7/IMG-20251231-WA0002.jpg",
+            "https://i.ibb.co/WW31Fp0p/IMG-20251231-WA0004.jpg",
+            "https://i.ibb.co/gb2snR8R/IMG-20251231-WA0012.jpg",
+            "https://i.ibb.co/TMKn5BKt/IMG-20251231-WA0017.jpg",
+            "https://i.ibb.co/GQ6dRNg7/IMG-20251231-WA0014.jpg",
+            "https://i.ibb.co/jvfhctSQ/IMG-20251231-WA0010.jpg",
+            "https://i.ibb.co/BHdd3f2h/IMG-20251231-WA0021.jpg",
+            "https://i.ibb.co/5W54mkgY/IMG-20251231-WA0023.jpg",
+            "https://i.ibb.co/HTTzRM1w/IMG-20251231-WA0027.jpg",
+            "https://i.ibb.co/JjpJPtvd/IMG-20251231-WA0025.jpg"
+        ];
+
+        // Fungsi untuk memuat galeri
+        function loadGallery() {
+            const galleryContainer = document.getElementById('galleryContainer');
+            
+            motorImages.forEach(imageUrl => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                
+                const img = document.createElement('img');
+                img.src = imageUrl;
+                img.alt = 'Motor Ring 17 Plosok';
+                img.loading = 'lazy';
+                
+                galleryItem.appendChild(img);
+                galleryContainer.appendChild(galleryItem);
+            });
+        }
+
+        // Fungsi untuk toggle dark/light mode
+        function setupThemeToggle() {
+            const themeToggle = document.getElementById('themeToggle');
+            const body = document.body;
+            
+            // Cek preferensi pengguna
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-mode');
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                
+                // Simpan preferensi
+                const currentTheme = body.classList.contains('dark-mode') ? 'dark' : 'light';
+                localStorage.setItem('theme', currentTheme);
+            });
+        }
+
+        // Fungsi untuk animasi scroll
+        function setupScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Amati elemen untuk animasi
+            document.querySelectorAll('.about-text, .gallery-item, .join-section').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+        }
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            loadGallery();
+            setupThemeToggle();
+            setupScrollAnimations();
+            
+            // Tambahkan efek hover pada tombol
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
